@@ -25,12 +25,12 @@ function analyze(points, days=90, kind='price', category='pantry'){
   const mean12=mean(recent);
   const rangeLow=Math.min(...recent),rangeHigh=Math.max(...recent);
   const pricePosition=rangeHigh===rangeLow?.5:(current-rangeLow)/(rangeHigh-rangeLow);
-  const highUncertainty=uncertaintyPct > Math.max(4,Math.abs(changePct)*1.75);
+  const highUncertainty=uncertaintyPct > Math.max(4,Math.abs(changePct)*2.5);
   const perishable=['produce','dairy','meat'].includes(category);
   let signal='HOLD / MONITOR',reason='The expected move is small or uncertain, so there is no clear timing advantage.';
-  if(!highUncertainty && changePct>=2.0){signal=perishable?'BUY AS NEEDED':'BUY SOONER';reason=perishable?'Prices may rise, but freshness and storage matter more than stockpiling.':'The model points higher; buying sooner may avoid a future increase if you already need the item.'}
-  if(!highUncertainty && changePct<=-2.0){signal='WAIT IF FLEXIBLE';reason='The model points lower; waiting may save money if the purchase is not urgent.'}
-  if(highUncertainty)reason='Recent price movement is too variable relative to the expected change to make a confident timing call.';
+  if(!highUncertainty && changePct>=1.5){signal=perishable?'BUY AS NEEDED':'BUY SOONER';reason=perishable?'Prices may rise, but freshness and storage matter more than stockpiling.':'The model points higher; buying sooner may avoid a future increase if you already need the item.'}
+  if(!highUncertainty && changePct<=-1.5){signal='WAIT IF FLEXIBLE';reason='The model points lower; waiting may save money if the purchase is not urgent.'}
+  if(highUncertainty)reason='Recent price movement is too variable relative to the expected change to make a confident timing call. If you need this now, compare current prices instead of waiting solely for the forecast.';
   const reliability = Math.round(clamp(100-uncertaintyPct*5,20,95));
   return {latest:valid[n-1],current,previous:prev,mean12,rangeLow,rangeHigh,pricePosition,
     change1m,change12m,predicted,changePct,uncertaintyPct,low,high,volatility,reliability,

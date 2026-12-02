@@ -43,3 +43,8 @@ Endpoints: `/api/health`, `/api/categories`, `/api/catalog?days=90`, `/api/item/
 ## Files
 
 `server.js` — Node HTTP routes and FRED fetcher; `catalog.js` — tracked series metadata; `analysis.js` — statistical engine; `public/` — finished frontend; `tests/` — automated tests.
+
+
+## Buying advisor update
+
+The dashboard includes a category-focused **What should you buy right now?** section with a budget comparison among **equal published units** (e.g. meat items priced per lb), the strongest qualifying BUY SOONER signal, and the strongest qualifying WAIT signal. If no forecast qualifies, the app explicitly says no strong signal rather than fabricating one. Its relative pick is not a store-specific deal or quality assessment. Forecast thresholds are heuristics and should not be represented as certain predictions.

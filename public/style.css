@@ -15,3 +15,22 @@
 .category{border:1px solid #d9e6e9;background:#fff;border-radius:9px;padding:10px 12px;font-weight:700;color:#4a6574;font-size:11px;cursor:pointer}
 .category.active,.category:hover{background:#142d3b;color:#e5ffad;border-color:#142d3b}
 .loading[hidden]{display:none!important}
+
+/* Buying advisor: grounded, same-unit comparisons */
+.picks-section{background:#102333;color:white;border-radius:16px;padding:24px;margin-bottom:23px;border:1px solid #284c54}
+.picks-head{display:flex;align-items:center;justify-content:space-between;gap:17px}
+.picks-head h3{font:700 25px 'Space Grotesk';letter-spacing:-.7px;margin:9px 0}
+.picks-head p{font-size:12px;line-height:1.7;color:#b5c9d3;max-width:680px;margin:0}
+.pickcat-label{display:flex;flex-direction:column;gap:7px;font-size:10px;letter-spacing:1px;font-weight:800;color:#baf87e;min-width:210px}
+.pickcat-label select{background:#fff;color:#18313f;border:0;border-radius:8px;padding:12px;max-width:300px}
+.pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}
+.pick-card{background:#1c3745;border:1px solid #395363;border-radius:12px;padding:18px;min-width:0}
+.pick-tag{display:inline-block;background:#2e5258;color:#baf87e;padding:7px 9px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:.4px}
+.pick-card h4{font:700 18px 'Space Grotesk';margin:15px 0 7px;color:#fff}
+.pick-card .pick-price{font:700 24px 'Space Grotesk';color:#baf87e;margin:5px 0}
+.pick-card p{font-size:12px;color:#d3e1e5;line-height:1.7;margin:8px 0}
+.pick-card small{display:block;color:#9ebbc8;line-height:1.5;font-size:10px}
+.pick-card button{background:#baf87e;color:#152f22;border:0;border-radius:7px;padding:10px 12px;margin-top:12px;font-weight:800;font-size:11px}
+.pickloading{color:#d3e1e5}
+.picks-footnote{color:#9eb5bf;font-size:10px;line-height:1.65;margin:17px 0 0}
+@media(max-width:850px){.pick-grid{grid-template-columns:1fr}.picks-head{align-items:start;flex-direction:column}.pickcat-label{width:100%}.pickcat-label select{max-width:none}}
