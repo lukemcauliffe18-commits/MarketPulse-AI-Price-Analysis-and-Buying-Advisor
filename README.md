@@ -1,0 +1,45 @@
+# MarketPulse AI — Real U.S. Consumer Price Intelligence
+
+MarketPulse AI is a complete interactive **full-stack student project** for analyzing **published U.S. price data**. It has a catalog of **39 tracked series** across **9 shopping categories**, side-by-side comparisons, charts, historical prices, simple statistical projections, and actionable **BUY SOONER / WAIT IF FLEXIBLE / BUY AS NEEDED / HOLD / MONITOR** signals.
+
+## How it works
+
+- **Perception**: The user picks a category, series and 30/90/180-day horizon.
+- **Action**: The Node server fetches the most recent available monthly observations from FRED's public CSV download, sourced predominantly from the U.S. Bureau of Labor Statistics (BLS). No API key is needed. A 10-minute server cache avoids repeated downloads.
+- **Reasoning**: The engine computes monthly/year-over-year changes, a damped 12-month linear trend, volatility, and indicative uncertainty bounds.
+- **Recommendation**: A buy/wait/hold signal is calculated from the projection, incorporating uncertainty and perishable-product caveats.
+
+**Important:** Dollar-denominated prices represent **national city averages**, not specific stores, brands or live checkout quotes. CPI and PPI series represent **index points**, not dollars. Official observations are released monthly and can lag. There are no fabricated customer reviews or retailer offers. These estimates are educational statistical forecasts, not guaranteed price predictions.
+
+## Run locally
+
+1. Install Node.js 20 or later.
+2. Open a terminal inside this project folder.
+3. Run `npm start`.
+4. Open `http://localhost:3000` in your browser.
+5. To check the basic tests, run `npm test`.
+
+Internet access is required when retrieving the official series. When FRED is unavailable or an individual series has been discontinued, that series shows an **unavailable** state instead of an invented value.
+
+## Publish a working public site (Render)
+
+This is a **Node server project**, not a one-file HTML site. **Do not use Netlify Drop** to host this ZIP directly; the browser needs the server to request source data.
+
+1. Create a new GitHub repository and upload this project's files (the contents of the `marketpulse-ai-live` folder, not the enclosing ZIP).
+2. In [Render](https://dashboard.render.com/), create **New → Web Service**, then connect your GitHub repository.
+3. Runtime: **Node**, build command: `npm install`, start command: `npm start`. The included `render.yaml` provides those settings if using a Blueprint.
+4. After deployment, open the `https://...onrender.com` URL and click **Refresh data**. Render free-tier availability and policies may change.
+5. Check that the card list shows official observations with observation dates. The site cannot accurately display current prices if FRED access fails.
+
+Endpoints: `/api/health`, `/api/categories`, `/api/catalog?days=90`, `/api/item/apu0000708111?days=90`.
+
+## Verification
+
+- Official FRED/BLS series links appear on each item analysis and comparison card.
+- Source data is fetched when the website first loads or when Refresh is clicked; caches are marked server-side and expire after 10 minutes.
+- A series that fails is *not* replaced with fake values.
+- `npm test` exercises the statistics and parsing logic. End-to-end live provider connectivity must be checked on the public deployment.
+
+## Files
+
+`server.js` — Node HTTP routes and FRED fetcher; `catalog.js` — tracked series metadata; `analysis.js` — statistical engine; `public/` — finished frontend; `tests/` — automated tests.
