@@ -34,3 +34,8 @@
 .pickloading{color:#d3e1e5}
 .picks-footnote{color:#9eb5bf;font-size:10px;line-height:1.65;margin:17px 0 0}
 @media(max-width:850px){.pick-grid{grid-template-columns:1fr}.picks-head{align-items:start;flex-direction:column}.pickcat-label{width:100%}.pickcat-label select{max-width:none}}
+
+/* Dated, directionally explicit forecasts and per-item analysis */
+.projection-strip{display:grid;gap:6px;background:#eff7f2;border:1px solid #d9eade;padding:12px;border-radius:9px;margin:12px 0 10px;font-size:11px;color:#527064}.projection-strip strong{font:700 22px 'Space Grotesk';color:#123d31}.projection-strip b{color:#1c5340}.up{color:#bb6538!important;font-weight:800}.down{color:#087f60!important;font-weight:800}.flat{color:#5c7382!important;font-weight:800}.card-explainer{font-size:11px;line-height:1.6;color:#617786;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.forecast-banner{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.forecast-banner>div{display:flex;flex-direction:column;gap:7px;border-radius:12px;background:#eef8eb;border:1px solid #d5e8d6;padding:16px}.forecast-banner small{color:#506c5b;letter-spacing:1px;font-size:10px;font-weight:800}.forecast-banner strong{font:700 23px 'Space Grotesk';color:#1c4730}.forecast-banner span{font-size:11px;line-height:1.5;color:#496a5a}.pick-forecast{background:#2b4b48;padding:12px;border-radius:8px;color:#edffdc!important}.pick-forecast b{color:#baf87e}@media(max-width:650px){.forecast-banner{grid-template-columns:1fr}}
+
+.pick-analysis{border-top:1px solid #4d6b72;padding-top:12px;color:#b6ccd2!important}

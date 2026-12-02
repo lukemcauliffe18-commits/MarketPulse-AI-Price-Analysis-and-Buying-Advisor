@@ -6,6 +6,11 @@ function analyze(points, days=90, kind='price', category='pantry'){
   if(valid.length<12)throw Error('Not enough published observations for forecasting (12 monthly observations required)');
   const vals=valid.map(x=>x.value), n=vals.length, current=vals[n-1];
   const h=clamp(Math.round(days/30),1,6);
+  // Monthly indicators are forecasts for a target observation MONTH, not a precise daily checkout quote.
+  const [latestYear,latestMonth]=valid[valid.length-1].date.slice(0,7).split('-').map(Number);
+  const forecastMonthDate=new Date(Date.UTC(latestYear,latestMonth-1+h,1));
+  const forecastMonth=forecastMonthDate.toISOString().slice(0,7);
+  const forecastDate=new Date(Date.UTC(forecastMonthDate.getUTCFullYear(),forecastMonthDate.getUTCMonth()+1,0)).toISOString().slice(0,10);
   const recent=vals.slice(-Math.min(12,n));
   const x=recent.map((_,i)=>i), xm=mean(x), ym=mean(recent);
   const den=x.reduce((a,v)=>a+(v-xm)**2,0);
@@ -27,6 +32,9 @@ function analyze(points, days=90, kind='price', category='pantry'){
   const pricePosition=rangeHigh===rangeLow?.5:(current-rangeLow)/(rangeHigh-rangeLow);
   const highUncertainty=uncertaintyPct > Math.max(4,Math.abs(changePct)*2.5);
   const perishable=['produce','dairy','meat'].includes(category);
+  const direction=changePct>0.15?'UP':changePct<-.15?'DOWN':'STABLE';
+  const priceGapPct=100*(current/mean(recent)-1);
+  const trendDescription=change1m>0.3?'increased in the latest published month':change1m<-.3?'decreased in the latest published month':'was roughly unchanged in the latest published month';
   let signal='HOLD / MONITOR',reason='The expected move is small or uncertain, so there is no clear timing advantage.';
   if(!highUncertainty && changePct>=1.5){signal=perishable?'BUY AS NEEDED':'BUY SOONER';reason=perishable?'Prices may rise, but freshness and storage matter more than stockpiling.':'The model points higher; buying sooner may avoid a future increase if you already need the item.'}
   if(!highUncertainty && changePct<=-1.5){signal='WAIT IF FLEXIBLE';reason='The model points lower; waiting may save money if the purchase is not urgent.'}
@@ -34,6 +42,7 @@ function analyze(points, days=90, kind='price', category='pantry'){
   const reliability = Math.round(clamp(100-uncertaintyPct*5,20,95));
   return {latest:valid[n-1],current,previous:prev,mean12,rangeLow,rangeHigh,pricePosition,
     change1m,change12m,predicted,changePct,uncertaintyPct,low,high,volatility,reliability,
+    direction,forecastDate,forecastMonth,priceGapPct,trendDescription,
     forecastMonths:h,forecastDays:days,signal,reason,highUncertainty,
     model:'Damped 12-month linear trend (60% of fitted slope), with volatility-based indicative range',
     history:valid.slice(-25),dataCount:valid.length,

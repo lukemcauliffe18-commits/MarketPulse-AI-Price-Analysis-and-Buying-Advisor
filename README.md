@@ -48,3 +48,9 @@ Endpoints: `/api/health`, `/api/categories`, `/api/catalog?days=90`, `/api/item/
 ## Buying advisor update
 
 The dashboard includes a category-focused **What should you buy right now?** section with a budget comparison among **equal published units** (e.g. meat items priced per lb), the strongest qualifying BUY SOONER signal, and the strongest qualifying WAIT signal. If no forecast qualifies, the app explicitly says no strong signal rather than fabricating one. Its relative pick is not a store-specific deal or quality assessment. Forecast thresholds are heuristics and should not be represented as certain predictions.
+
+## Dated forecast and buying advisor update
+
+Each available indicator displays the **forecast target month ending date**, estimated level, **UP / DOWN / STABLE** direction, estimated percentage movement, and an item-specific explanation. The date is the end of the statistical target month; BLS monthly average prices do **not** claim to predict the checkout price on that particular day. The target month is calculated relative to the **latest published observation**, not today's date, so old observations are transparently identified.
+
+The category advisor separates **best comparable price today**, **consider buying sooner** (projected increase), and **consider waiting** (projected decrease). Tentative timing suggestions are explicitly identified when they fail uncertainty thresholds; strong buying signals remain based on stricter evidence. There is no guarantee every category has both an upward and a downward candidate.
