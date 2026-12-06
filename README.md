@@ -1,6 +1,6 @@
 # MarketPulse AI — Real U.S. Consumer Price Intelligence
 
-MarketPulse AI is a complete interactive **full-stack student project** for analyzing **published U.S. price data**. It has a catalog of **39 tracked series** across **9 shopping categories**, side-by-side comparisons, charts, historical prices, simple statistical projections, and actionable **BUY SOONER / WAIT IF FLEXIBLE / BUY AS NEEDED / HOLD / MONITOR** signals.
+MarketPulse AI is a complete interactive **full-stack student project** for analyzing **published U.S. price data**. It has a catalog of **52 tracked series** across **14 shopping categories**, side-by-side comparisons, charts, historical prices, simple statistical projections, and actionable **BUY SOONER / WAIT IF FLEXIBLE / BUY AS NEEDED / HOLD / MONITOR** signals.
 
 ## How it works
 
@@ -54,3 +54,13 @@ The dashboard includes a category-focused **What should you buy right now?** sec
 Each available indicator displays the **forecast target month ending date**, estimated level, **UP / DOWN / STABLE** direction, estimated percentage movement, and an item-specific explanation. The date is the end of the statistical target month; BLS monthly average prices do **not** claim to predict the checkout price on that particular day. The target month is calculated relative to the **latest published observation**, not today's date, so old observations are transparently identified.
 
 The category advisor separates **best comparable price today**, **consider buying sooner** (projected increase), and **consider waiting** (projected decrease). Tentative timing suggestions are explicitly identified when they fail uncertainty thresholds; strong buying signals remain based on stricter evidence. There is no guarantee every category has both an upward and a downward candidate.
+
+## Professor-feedback enhancement (December 2026)
+
+- Expanded to **52 source-linked monthly indicators across 14 shopping categories**. Some of the new series are seasonally adjusted versus unadjusted variants of the same category, **not 52 distinct retail SKUs**. New categories include computers, travel/lodging, personal care, recreation and restaurant prices.
+- **Every available series** gets a visible buy-sooner, wait-if-flexible or buy-as-needed **directional interpretation**, a target month-end date, expected direction and a plain-language reason. A tentative suggestion is not a strong statistical signal.
+- The **category advisor** provides best budget choice (only among matching dollar units), a potential rising-price candidate and a potential falling-price candidate, plus an **all-items buying-advice table** with dates and explanations.
+- Side-by-side comparisons provide an **explicit budget choice for matching dollar units**, a similarities section, a differences section, projected percentage moves, dates and sources. For indexes or mismatched units, the site explicitly refuses to call an index level a cheaper store price and instead discusses relative trends.
+- No precise-day forecasts, individual retailer offers, review counts or model confidence guarantees are fabricated.
+
+To update an existing live Render service, commit these files to the connected GitHub repository and verify the new commit deploys successfully.

@@ -39,10 +39,14 @@ function analyze(points, days=90, kind='price', category='pantry'){
   if(!highUncertainty && changePct>=1.5){signal=perishable?'BUY AS NEEDED':'BUY SOONER';reason=perishable?'Prices may rise, but freshness and storage matter more than stockpiling.':'The model points higher; buying sooner may avoid a future increase if you already need the item.'}
   if(!highUncertainty && changePct<=-1.5){signal='WAIT IF FLEXIBLE';reason='The model points lower; waiting may save money if the purchase is not urgent.'}
   if(highUncertainty)reason='Recent price movement is too variable relative to the expected change to make a confident timing call. If you need this now, compare current prices instead of waiting solely for the forecast.';
+  // Every available item gets a directional shopping interpretation, not a fabricated high-confidence signal.
+  const timingAdvice = direction==='UP'?'BUY SOONER (TENTATIVE)':direction==='DOWN'?'WAIT IF FLEXIBLE (TENTATIVE)':'BUY AS NEEDED / MONITOR';
+  const adviceStrength = !highUncertainty&&Math.abs(changePct)>=1.5?'STRONGER MODEL SIGNAL':'TENTATIVE / LIMITED EDGE';
+  const whyTiming = direction==='UP'?'The projected average is higher, so consider buying sooner if you already need this item.':direction==='DOWN'?'The projected average is lower, so waiting may help if your purchase is optional.':'Prices are projected to be mostly stable; choose based on your needs and today’s available price.';
   const reliability = Math.round(clamp(100-uncertaintyPct*5,20,95));
   return {latest:valid[n-1],current,previous:prev,mean12,rangeLow,rangeHigh,pricePosition,
     change1m,change12m,predicted,changePct,uncertaintyPct,low,high,volatility,reliability,
-    direction,forecastDate,forecastMonth,priceGapPct,trendDescription,
+    direction,forecastDate,forecastMonth,priceGapPct,trendDescription,timingAdvice,adviceStrength,whyTiming,
     forecastMonths:h,forecastDays:days,signal,reason,highUncertainty,
     model:'Damped 12-month linear trend (60% of fitted slope), with volatility-based indicative range',
     history:valid.slice(-25),dataCount:valid.length,

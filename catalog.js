@@ -40,7 +40,21 @@ const raw = [
 ['clothing','All apparel (CPI)','CPIAPPSL','index','index','👕','CPI index points'],
 ['clothing','Women’s & girls’ apparel (CPI)','CUSR0000SAA2','index','index','🧥','CPI index points'],
 ['home','Household appliances (PPI)','WPU124','index','index','🍳','PPI index points'],
-['home','Major appliances (PPI)','WPU1241','index','index','🧺','PPI index points']
+['home','Major appliances (PPI)','WPU1241','index','index','🧺','PPI index points'],
+// Additional confirmed official FRED / BLS series. CPI entries are category price movements, never store product prices.
+['clothing','Footwear (CPI)','CUSR0000SEAE','index','index','👟','CPI index points'],
+['tech','Computers & peripherals (CPI)','CUSR0000SEEE01','index','index','💻','CPI index points'],
+['travel','Airline fares (CPI)','CUSR0000SETG01','index','index','✈️','CPI index points'],
+['travel','Hotels and lodging (CPI)','CUSR0000SEHB','index','index','🏨','CPI index points'],
+['personal','Personal care goods and services (CPI)','CUSR0000SAG1','index','index','🧴','CPI index points'],
+['recreation','Recreation goods and services (CPI)','CPIRECSL','index','index','🎾','CPI index points'],
+['dining','Restaurant and takeout food (CPI)','CUSR0000SEFV','index','index','🍽️','CPI index points'],
+['tech','Computers & peripherals (unadjusted CPI)','CUUR0000SEEE01','index','index','🖥️','CPI index points'],
+['travel','Airline fares (unadjusted CPI)','CUUR0000SETG01','index','index','🧳','CPI index points'],
+['clothing','Footwear (unadjusted CPI)','CUUR0000SEAE','index','index','👞','CPI index points'],
+['travel','Hotels and lodging (unadjusted CPI)','CUUR0000SEHB','index','index','🛎️','CPI index points'],
+['personal','Personal care (unadjusted CPI)','CUUR0000SAG1','index','index','🪥','CPI index points'],
+['dining','Restaurant and takeout food (unadjusted CPI)','CUUR0000SEFV','index','index','🥡','CPI index points']
 ];
 const categories = [
 {id:'all',name:'All categories',icon:'◈',description:'All published product prices and price indexes'},
@@ -52,7 +66,12 @@ const categories = [
 {id:'transport',name:'Cars & fuel',icon:'⛽',description:'Fuel prices plus vehicle price indexes'},
 {id:'utilities',name:'Home energy',icon:'⚡',description:'Electricity and heating prices'},
 {id:'clothing',name:'Clothing',icon:'👕',description:'Apparel trend indexes (not store prices)'},
-{id:'home',name:'Home appliances',icon:'🏠',description:'Producer price indexes (not checkout prices)'}
+{id:'home',name:'Home appliances',icon:'🏠',description:'Producer price indexes (not checkout prices)'},
+{id:'tech',name:'Computers & tech',icon:'💻',description:'Computer price trends (CPI index, not laptop quotes)'},
+{id:'travel',name:'Travel & hotels',icon:'✈️',description:'Air travel and lodging price trends (CPI index)'},
+{id:'personal',name:'Personal care',icon:'🧴',description:'Personal care category pricing (CPI index)'},
+{id:'recreation',name:'Sports & recreation',icon:'🎾',description:'Recreation prices (CPI index)'},
+{id:'dining',name:'Restaurants & dining',icon:'🍽️',description:'Food away from home (CPI index)'}
 ];
 const catalog=raw.map(([category,name,series,unit,kind,emoji,unitLabel])=>({id:series.toLowerCase(),category,name,series,unit,kind,emoji,unitLabel,source:`https://fred.stlouisfed.org/series/${series}`}));
 module.exports={catalog,categories};
