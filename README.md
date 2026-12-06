@@ -64,3 +64,15 @@ The category advisor separates **best comparable price today**, **consider buyin
 - No precise-day forecasts, individual retailer offers, review counts or model confidence guarantees are fabricated.
 
 To update an existing live Render service, commit these files to the connected GitHub repository and verify the new commit deploys successfully.
+
+
+## Added shopper decision tools (December 2026)
+
+- **Top 5 opportunities**: ranks available dollar-price observations using a transparent relative-price/trend score, not retailer promotions.
+- **How much could waiting save?**: quantity-based calculator comparing the latest published U.S. average against the statistical forecast for the selected month-end. Does not include tax or local prices.
+- **Purchase timeline**: groups available items by the direction of model projections and links directly to per-item analysis.
+- **More filters**: below recent average, stable forecast, best relative value, and most stable trends.
+- **Comparison verdict**: retains the same-unit lower-average winner and projected-trend comparisons, plus similarities and differences.
+- **No confidence score badges**: instead the site explains model uncertainty and the reason for each tentative or stronger timing indication.
+
+All new views are calculated from the already retrieved official observations. They display no placeholder prices when a data source is unavailable.
