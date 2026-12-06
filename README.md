@@ -80,3 +80,14 @@ All new views are calculated from the already retrieved official observations. T
 ## Clearer side-by-side comparison update
 
 The comparison section now leads with three separate decisions: **Choose today**, **Buy sooner**, and **Wait until later**. A direct A/B metric table lists the latest published value, units, forecast amount, forecast target date, projected movement, observation month, and timing recommendation. It then summarizes similarities, differences, and the overall buying interpretation. When price units differ or a series is an index, the application deliberately avoids naming a cheaper checkout option. These are statistical indications and national averages, not store-specific offers.
+
+## New: Shopping Studio and consumer decision tools (December 2026)
+
+- **Shopping Studio** (`#shopping-studio`) is separate from the main dashboard. It combines a personal quantity-based shopping list, budget entry, estimated national-average cost, projected totals and item-by-item buying priorities. List entries and the budget are stored in the current browser's `localStorage` only.
+- **Ask MarketPulse** (`#ask-marketpulse`) is a **rule-based** natural-language question interface using the already-retrieved official data. It is **not** a generative AI model and does not connect to a paid conversational API. It can respond to questions about product prices, same-unit cheapest options, upward/downward forecasts and the saved list.
+- **Buying calendar** (`#buying-calendar`) groups latest forecast targets by month, with buy-sooner/wait/buy-as-needed filters. Its dates are projected **month ends**, not guaranteed day-level store prices.
+- **Watchlist** lets visitors save and reopen favorite items. It stays on the current browser and does not send automatic alerts.
+- **Value Breakdown** makes comparisons distinguish the cheapest comparable national price, the more favorable projected movement, and personal product suitability. Some indicators are indexes and cannot be used as checkout prices.
+- Product cards include shortcuts to add price series to the shopping list or save any series to the watchlist.
+
+These browser-only features are compatible with the existing Node/Render deployment. The server now also serves `/extras.js`. **Deploy the full extracted folder (including `public/extras.js` and the updated `server.js`) to the existing GitHub repository.** On Render, redeploy the latest commit and verify the new studio in a private browser window. No new API key or database is required.

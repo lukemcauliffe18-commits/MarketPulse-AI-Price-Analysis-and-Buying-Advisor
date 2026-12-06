@@ -38,7 +38,7 @@ async function itemResult(item,days){
 async function limitedMap(items,concurrency,fn){let i=0;const out=new Array(items.length);await Promise.all(Array.from({length:Math.min(items.length,concurrency)},async()=>{while(i<items.length){const idx=i++;out[idx]=await fn(items[idx]);}}));return out}
 function json(res,data,status=200){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Access-Control-Allow-Origin':'*'});res.end(JSON.stringify(data))}
 const base=path.join(__dirname,'public');
-const fileMap={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js'};
+const fileMap={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/extras.js':'extras.js'};
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server=http.createServer(async(req,res)=>{
  try{
