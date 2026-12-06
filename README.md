@@ -76,3 +76,7 @@ To update an existing live Render service, commit these files to the connected G
 - **No confidence score badges**: instead the site explains model uncertainty and the reason for each tentative or stronger timing indication.
 
 All new views are calculated from the already retrieved official observations. They display no placeholder prices when a data source is unavailable.
+
+## Clearer side-by-side comparison update
+
+The comparison section now leads with three separate decisions: **Choose today**, **Buy sooner**, and **Wait until later**. A direct A/B metric table lists the latest published value, units, forecast amount, forecast target date, projected movement, observation month, and timing recommendation. It then summarizes similarities, differences, and the overall buying interpretation. When price units differ or a series is an index, the application deliberately avoids naming a cheaper checkout option. These are statistical indications and national averages, not store-specific offers.
